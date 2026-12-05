@@ -889,7 +889,7 @@
   // the film needs a longer scroll than the drawn corridor; the room is made before anything is loaded
   if (filmFits && !wantLite) rootEl.classList.add('film');
 
-  /* ---------------- first visit: a short guide (scroll down, pick a size, tap the yellow button); then the cues pulse until used ---------------- */
+  /* ---------------- on opening: a short guide (scroll down, pick a size, tap the yellow button); then the cues pulse until used ---------------- */
   (function () {
     var g = $('#welcome'), hint = $('#heroHint');
     $('#whoPlay').classList.add('is-nudge');   // every visit, until a story is opened
@@ -898,12 +898,13 @@
       hint.classList.add('is-nudge');
       window.addEventListener('scroll', function off() { if ((window.pageYOffset || rootEl.scrollTop || 0) > 40) { hint.classList.remove('is-nudge'); window.removeEventListener('scroll', off); } }, { passive: true });
     }
-    function close() { if (g.hidden) return; g.hidden = true; store.set('rv_guide', '1'); nudgeScroll(); }
+    function close() { if (g.hidden) return; g.hidden = true; nudgeScroll(); }
     $('#guideGo').addEventListener('click', close);
     g.addEventListener('click', function (e) { if (e.target === g) close(); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-    if (store.get('rv_guide') || params.guide === '0') { setTimeout(nudgeScroll, 4000); return; }
-    setTimeout(function () { if ((window.pageYOffset || rootEl.scrollTop || 0) > 40 || filmOpen) { store.set('rv_guide', '1'); return; } g.hidden = false; $('#guideGo').focus(); }, 1400);
+    if (params.guide === '0') { setTimeout(nudgeScroll, 4000); return; }
+    // every time the page is opened at its top, so nobody misses it
+    setTimeout(function () { if ((window.pageYOffset || rootEl.scrollTop || 0) > 40 || filmOpen) return; g.hidden = false; $('#guideGo').focus(); }, 1400);
   })();
   renderAll(); setView('3d'); measure();
   window.addEventListener('resize', remeasureSoon); window.addEventListener('orientationchange', remeasureSoon); window.addEventListener('load', measure);

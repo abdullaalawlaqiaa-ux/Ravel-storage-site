@@ -86,12 +86,13 @@
     <button class="top__btn menu__close" id="menuClose" type="button" data-i18n-attr="aria-label:a11y.close"><svg class="ic"><use href="#i-close"/></svg></button>
     <nav class="menu__nav">
       <a href="#service"><span class="plate">01</span><span data-i18n="nav.service"></span></a>
-      <a href="#units"><span class="plate">02</span><span data-i18n="nav.units"></span></a>
-      <a href="#helper"><span class="plate">03</span><span data-i18n="nav.helper"></span></a>
-      <a href="#why"><span class="plate">04</span><span data-i18n="nav.why"></span></a>
-      <a href="#journey"><span class="plate">05</span><span data-i18n="nav.journey"></span></a>
-      <a href="#faq"><span class="plate">06</span><span data-i18n="nav.faq"></span></a>
-      <a href="#contact"><span class="plate">07</span><span data-i18n="nav.contact"></span></a>
+      <a href="#reasons"><span class="plate">02</span><span data-i18n="nav.reasons"></span></a>
+      <a href="#units"><span class="plate">03</span><span data-i18n="nav.units"></span></a>
+      <a href="#helper"><span class="plate">04</span><span data-i18n="nav.helper"></span></a>
+      <a href="#why"><span class="plate">05</span><span data-i18n="nav.why"></span></a>
+      <a href="#journey"><span class="plate">06</span><span data-i18n="nav.journey"></span></a>
+      <a href="#faq"><span class="plate">07</span><span data-i18n="nav.faq"></span></a>
+      <a href="#contact"><span class="plate">08</span><span data-i18n="nav.contact"></span></a>
     </nav>
     <label class="switch" for="liteToggle">
       <input type="checkbox" id="liteToggle">
@@ -163,21 +164,34 @@
         </button>
         <button class="vault__relock" id="vaultLock" type="button" data-i18n-attr="aria-label:s.lock"><svg class="ic"><use href="#i-lock"/></svg></button>
       </figure>
-      <div class="split__col">
-        <h3 class="h3" data-i18n="s.who"></h3>
-        <div class="seg" role="tablist" id="whoTabs">
-          <button class="seg__btn is-on" type="button" role="tab" aria-selected="true" aria-controls="who-ind" id="tab-ind" data-who="ind"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="s.ind"></span></button>
-          <button class="seg__btn" type="button" role="tab" aria-selected="false" aria-controls="who-biz" id="tab-biz" data-who="biz"><svg class="ic"><use href="#i-building"/></svg><span data-i18n="s.biz"></span></button>
-        </div>
-        <div class="card who">
-          <ul class="ticks" id="who-ind" role="tabpanel" aria-labelledby="tab-ind">
-            <li data-i18n="s.ind1"></li><li data-i18n="s.ind2"></li><li data-i18n="s.ind3"></li>
-          </ul>
-          <ul class="ticks" id="who-biz" role="tabpanel" aria-labelledby="tab-biz" hidden>
-            <li data-i18n="s.biz1"></li><li data-i18n="s.biz2"></li><li data-i18n="s.biz3"></li>
-          </ul>
-        </div>
-      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reasons" data-theme="grey" aria-labelledby="reasons-h">
+  <div class="wrap">
+    <span class="eyebrow"><span class="plate">02</span><span data-i18n="r.eyebrow"></span></span>
+    <h2 class="h2" id="reasons-h" data-i18n="r.h2" data-kinetic></h2>
+    <p class="lead" data-i18n="r.p"></p>
+    <div class="seg reasons__tabs" role="tablist" id="whoTabs">
+      <button class="seg__btn is-on" type="button" role="tab" aria-selected="true" aria-controls="who-ind" id="tab-ind" data-who="ind"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="s.ind"></span></button>
+      <button class="seg__btn" type="button" role="tab" aria-selected="false" aria-controls="who-biz" id="tab-biz" data-who="biz"><svg class="ic"><use href="#i-building"/></svg><span data-i18n="s.biz"></span></button>
+    </div>
+    <div class="card reasons">
+      <ul class="reasons__list" id="who-ind" role="tabpanel" aria-labelledby="tab-ind">
+        <li class="reason"><span class="reason__ic"><svg class="ic"><use href="#i-home"/></svg></span><span class="reason__t"><b data-i18n="r.i1"></b><span data-i18n="r.i1d"></span></span></li>
+        <li class="reason"><span class="reason__ic"><svg class="ic"><use href="#i-box"/></svg></span><span class="reason__t"><b data-i18n="r.i2"></b><span data-i18n="r.i2d"></span></span></li>
+        <li class="reason"><span class="reason__ic"><svg class="ic"><use href="#i-suitcase"/></svg></span><span class="reason__t"><b data-i18n="r.i3"></b><span data-i18n="r.i3d"></span></span></li>
+        <li class="reason"><span class="reason__ic"><svg class="ic"><use href="#i-sofa"/></svg></span><span class="reason__t"><b data-i18n="r.i4"></b><span data-i18n="r.i4d"></span></span></li>
+        <li class="reason"><span class="reason__ic"><svg class="ic"><use href="#i-clock"/></svg></span><span class="reason__t"><b data-i18n="r.i5"></b><span data-i18n="r.i5d"></span></span></li>
+      </ul>
+      <ul class="reasons__list" id="who-biz" role="tabpanel" aria-labelledby="tab-biz" hidden>
+        <li class="reason"><span class="reason__ic"><svg class="ic"><use href="#i-pallet"/></svg></span><span class="reason__t"><b data-i18n="r.b1"></b><span data-i18n="r.b1d"></span></span></li>
+        <li class="reason"><span class="reason__ic"><svg class="ic"><use href="#i-box"/></svg></span><span class="reason__t"><b data-i18n="r.b2"></b><span data-i18n="r.b2d"></span></span></li>
+        <li class="reason"><span class="reason__ic"><svg class="ic"><use href="#i-desk"/></svg></span><span class="reason__t"><b data-i18n="r.b3"></b><span data-i18n="r.b3d"></span></span></li>
+        <li class="reason"><span class="reason__ic"><svg class="ic"><use href="#i-forklift"/></svg></span><span class="reason__t"><b data-i18n="r.b4"></b><span data-i18n="r.b4d"></span></span></li>
+        <li class="reason"><span class="reason__ic"><svg class="ic"><use href="#i-building"/></svg></span><span class="reason__t"><b data-i18n="r.b5"></b><span data-i18n="r.b5d"></span></span></li>
+      </ul>
     </div>
     <a class="btn btn--navy" href="#units"><span data-i18n="s.cta"></span><svg class="ic ic--dir"><use href="#i-arrow"/></svg></a>
   </div>
@@ -185,7 +199,7 @@
 
 <section class="sec" id="units" data-theme="navy" aria-labelledby="units-h">
   <div class="wrap">
-    <span class="eyebrow"><span class="plate">02</span><span data-i18n="u.eyebrow"></span></span>
+    <span class="eyebrow"><span class="plate">03</span><span data-i18n="u.eyebrow"></span></span>
     <h2 class="h2" id="units-h" data-i18n="u.h2" data-kinetic></h2>
     <p class="lead" data-i18n="u.p"></p>
 
@@ -281,7 +295,7 @@
 
 <section class="sec" id="helper" data-theme="grey" aria-labelledby="helper-h">
   <div class="wrap wrap--narrow">
-    <span class="eyebrow"><span class="plate">03</span><span data-i18n="h.eyebrow"></span></span>
+    <span class="eyebrow"><span class="plate">04</span><span data-i18n="h.eyebrow"></span></span>
     <h2 class="h2" id="helper-h" data-i18n="h.h2" data-kinetic></h2>
     <p class="lead" data-i18n="h.p"></p>
     <div class="card option option--best">
@@ -301,7 +315,7 @@
 
 <section class="sec" id="why" data-theme="night" aria-labelledby="why-h">
   <div class="wrap">
-    <span class="eyebrow"><span class="plate">04</span><span data-i18n="f.eyebrow"></span></span>
+    <span class="eyebrow"><span class="plate">05</span><span data-i18n="f.eyebrow"></span></span>
     <h2 class="h2" id="why-h" data-i18n="f.h2" data-kinetic></h2>
     <div class="deck" id="deck" role="group" data-i18n-attr="aria-label:f.tabs">
       <article class="fcard" data-f="1">
@@ -452,7 +466,7 @@
 
 <section class="sec" id="journey" data-theme="white" aria-labelledby="journey-h">
   <div class="wrap">
-    <span class="eyebrow"><span class="plate">05</span><span data-i18n="j.eyebrow"></span></span>
+    <span class="eyebrow"><span class="plate">06</span><span data-i18n="j.eyebrow"></span></span>
     <h2 class="h2" id="journey-h" data-i18n="j.h2" data-kinetic></h2>
   </div>
   <div class="story" id="story" tabindex="0" role="group" data-i18n-attr="aria-label:nav.journey">
@@ -486,7 +500,7 @@
 
 <section class="sec" id="faq" data-theme="grey" aria-labelledby="faq-h">
   <div class="wrap wrap--narrow">
-    <span class="eyebrow"><span class="plate">06</span><span data-i18n="q.eyebrow"></span></span>
+    <span class="eyebrow"><span class="plate">07</span><span data-i18n="q.eyebrow"></span></span>
     <h2 class="h2" id="faq-h" data-i18n="q.h2" data-kinetic></h2>
     <div class="faq">
       <details class="qa"><summary><span data-i18n="q.1"></span><svg class="ic"><use href="#i-chev"/></svg></summary><p data-i18n="q.1a"></p><a class="link" href="#helper" data-i18n="q.helper"></a></details>

@@ -680,3 +680,21 @@ main{position:relative;z-index:1;overflow-x:clip}
 
 .vcard__play.is-nudge{animation:nudgeY 1.4s ease-out infinite,beatY 1.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.hero__hint.is-nudge,.hero__hint.is-nudge .hero__hint-ic{animation:none}.vcard__play.is-nudge{animation:nudgeY 1.8s ease-out infinite}}
+
+/* reasons to store: one card, a row per reason */
+.reasons__tabs{margin-top:18px}
+.reasons{margin:10px 0 22px;padding:6px 16px}
+.reasons__list{list-style:none;margin:0;padding:0}
+.reason{display:flex;align-items:center;gap:13px;padding:12px 0}
+.reason + .reason{border-top:1px solid var(--grey-100)}
+.reason__ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--cyan-wash);color:var(--navy)}
+.reason__ic .ic{width:22px;height:22px}
+.reason__t{display:grid;gap:1px;min-width:0}
+.reason__t b{font:800 16px/1.6 var(--f-display)}
+.reason__t span{color:var(--ink-muted);font-size:14.5px;line-height:1.65}
+@media (min-width:860px){
+  .reasons{padding:10px 22px}
+  .reasons__list{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+  .reason + .reason{border-top:0}
+  #service .split{grid-template-columns:minmax(0,640px)}
+}
