@@ -900,6 +900,12 @@
     }
     function close() { if (g.hidden) return; g.hidden = true; nudgeScroll(); }
     $('#guideGo').addEventListener('click', close);
+    // it also leaves by itself as soon as the visitor starts to scroll: by the page moving, a swipe on the card, or the wheel
+    window.addEventListener('scroll', function () { if (!g.hidden && (window.pageYOffset || rootEl.scrollTop || 0) > 24) close(); }, { passive: true });
+    var gy = null;
+    g.addEventListener('touchstart', function (e) { gy = e.touches[0].clientY; }, { passive: true });
+    g.addEventListener('touchmove', function (e) { if (gy != null && Math.abs(e.touches[0].clientY - gy) > 24) { gy = null; close(); } }, { passive: true });
+    g.addEventListener('wheel', close, { passive: true });
     g.addEventListener('click', function (e) { if (e.target === g) close(); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     if (params.guide === '0') { setTimeout(nudgeScroll, 4000); return; }
