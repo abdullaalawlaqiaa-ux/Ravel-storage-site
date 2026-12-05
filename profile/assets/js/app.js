@@ -542,7 +542,7 @@
     loadScript(ASSET + 'js/motion.js' + (D.v ? '?v=' + D.v : ''), function (ok) { filmLoading = false; cb(ok && !!window.RVMotion); });
   }
   function openFilm(opener, story) {
-    $('#whoPlay').classList.remove('is-nudge'); store.set('rv_story', '1');
+    $('#whoPlay').classList.remove('is-nudge');
     story = story === 'rashid' ? 'rashid' : 'james';
     if (filmOpen) return;
     stopAutoWalk(); if (!menu.hidden) setMenu(false);
@@ -892,7 +892,7 @@
   /* ---------------- first visit: a short guide (scroll down, pick a size, tap the yellow button); then the cues pulse until used ---------------- */
   (function () {
     var g = $('#welcome'), hint = $('#heroHint');
-    if (!store.get('rv_story')) $('#whoPlay').classList.add('is-nudge');
+    $('#whoPlay').classList.add('is-nudge');   // every visit, until a story is opened
     function nudgeScroll() {
       if ((window.pageYOffset || rootEl.scrollTop || 0) > 40) return;
       hint.classList.add('is-nudge');
