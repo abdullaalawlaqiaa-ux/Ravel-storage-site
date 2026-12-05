@@ -542,6 +542,7 @@
     loadScript(ASSET + 'js/motion.js' + (D.v ? '?v=' + D.v : ''), function (ok) { filmLoading = false; cb(ok && !!window.RVMotion); });
   }
   function openFilm(opener, story) {
+    $('#whoPlay').classList.remove('is-nudge'); store.set('rv_story', '1');
     story = story === 'rashid' ? 'rashid' : 'james';
     if (filmOpen) return;
     stopAutoWalk(); if (!menu.hidden) setMenu(false);
@@ -887,6 +888,23 @@
   state.lite = wantLite; $('#liteToggle').checked = wantLite; stage.classList.toggle('is-lite', wantLite); $('#viewerStage').classList.add('is-lite3d');
   // the film needs a longer scroll than the drawn corridor; the room is made before anything is loaded
   if (filmFits && !wantLite) rootEl.classList.add('film');
+
+  /* ---------------- first visit: a short guide (scroll down, pick a size, tap the yellow button); then the cues pulse until used ---------------- */
+  (function () {
+    var g = $('#welcome'), hint = $('#heroHint');
+    if (!store.get('rv_story')) $('#whoPlay').classList.add('is-nudge');
+    function nudgeScroll() {
+      if ((window.pageYOffset || rootEl.scrollTop || 0) > 40) return;
+      hint.classList.add('is-nudge');
+      window.addEventListener('scroll', function off() { if ((window.pageYOffset || rootEl.scrollTop || 0) > 40) { hint.classList.remove('is-nudge'); window.removeEventListener('scroll', off); } }, { passive: true });
+    }
+    function close() { if (g.hidden) return; g.hidden = true; store.set('rv_guide', '1'); nudgeScroll(); }
+    $('#guideGo').addEventListener('click', close);
+    g.addEventListener('click', function (e) { if (e.target === g) close(); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    if (store.get('rv_guide') || params.guide === '0') { setTimeout(nudgeScroll, 4000); return; }
+    setTimeout(function () { if ((window.pageYOffset || rootEl.scrollTop || 0) > 40 || filmOpen) { store.set('rv_guide', '1'); return; } g.hidden = false; $('#guideGo').focus(); }, 1400);
+  })();
   renderAll(); setView('3d'); measure();
   window.addEventListener('resize', remeasureSoon); window.addEventListener('orientationchange', remeasureSoon); window.addEventListener('load', measure);
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(remeasureSoon);
