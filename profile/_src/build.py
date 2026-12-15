@@ -146,7 +146,7 @@ def main():
             "<title>%s</title>" % html.escape(args.title),
             '<meta name="claude:viewport-fit-sides" content="cover">',
             EARLY,
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Montserrat:wght@600;700;800&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap">',
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap">',
             "<style>\n" + css + "\n</style>",
             body,
             "<script>window.RV_DATA=" + json.dumps(adata, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";</script>",

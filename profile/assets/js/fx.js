@@ -13,10 +13,12 @@
   if (!reduced) root.classList.add('fx'); else root.classList.remove('fx');
 
   /* ---------- the ground colour follows the section in the middle of the screen ---------- */
-  var DARK = { navy: 1, night: 1 };
+  var DARK = { navy: 1, night: 1 }, TONES = { fog: '#E9EBEE', white: '#FFFFFF', grey: '#F5F5F7', navy: '#152249', night: '#070B18' };
   function setTheme(t) {
     if (doc.body.getAttribute('data-theme') === t) return;
     doc.body.setAttribute('data-theme', t); doc.body.setAttribute('data-tone', DARK[t] ? 'dark' : 'light');
+    // the browser's own bar takes the ground colour too
+    var tc = $('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', TONES[t] || '#FFFFFF');
   }
   if (hasIO) {
     var themeIO = new IntersectionObserver(function (es) {
